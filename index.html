@@ -1,0 +1,551 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little World For Kripa ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ font-family:'Trebuchet MS',sans-serif;
+ background:#fff0f5;color:#713b59;
+ overflow-x:hidden;
+}
+.hero{
+ min-height:100vh;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;padding:25px;
+ background:linear-gradient(140deg,#ffc6dc,#ead5ff,#ffdfdc);
+}
+.hero small{letter-spacing:3px;font-weight:bold}
+h1{
+ font-family:Georgia,serif;
+ font-size:clamp(40px,10vw,70px);
+ margin:20px 0;color:#bd477d;
+}
+h2{font-family:Georgia,serif;margin-bottom:20px}
+p{line-height:1.8}
+section{padding:60px 18px;text-align:center}
+.card{
+ background:#ffffffdf;
+ max-width:600px;margin:20px auto;
+ padding:26px 22px;border-radius:23px;
+ box-shadow:0 8px 25px #d9a4bc55;
+ line-height:1.9;
+}
+button{
+ border:0;background:#d94f91;color:white;
+ border-radius:30px;padding:14px 24px;
+ font-size:15px;margin:15px 5px;
+ cursor:pointer;box-shadow:0 5px 15px #d98ab0;
+}
+button:active{transform:scale(.95)}
+.heart{font-size:45px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+.photos{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:15px;max-width:650px;margin:25px auto;
+}
+.photo{
+ background:white;padding:8px;border-radius:9px;
+ box-shadow:0 5px 15px #b989a955;
+ transform:rotate(-2deg);
+}
+.photo:nth-child(even){transform:rotate(2deg)}
+.photo img{width:100%;height:165px;object-fit:cover}
+.photo p{font-size:13px;padding:8px}
+.timeline{
+ max-width:500px;margin:25px auto;
+ text-align:left;border-left:3px solid #d94f91;
+ padding-left:22px;
+}
+.event{margin:27px 0;line-height:1.8}
+.event h3{color:#c44a82}
+.hidden{display:none!important}
+.cake{font-size:95px;animation:bounce 1s infinite alternate}
+@keyframes bounce{to{transform:translateY(-10px)}}
+.float{
+ position:fixed;bottom:-35px;pointer-events:none;
+ z-index:20;animation:rise 5s linear forwards;
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+.tag{
+ display:inline-block;background:#ffe0ed;
+ padding:8px 13px;border-radius:20px;
+ margin:5px;font-size:13px;
+}
+footer{
+ background:#f7c8dc;padding:35px 15px;
+ text-align:center;line-height:2;
+}
+.giftbox{
+ font-size:110px;cursor:pointer;
+ display:inline-block;transition:.3s;
+}
+.giftbox:hover{transform:scale(1.12) rotate(5deg)}
+.gift-reveal{
+ background:linear-gradient(135deg,#ffe0eb,#f0ddff);
+ border:2px dashed #d94f91;
+ border-radius:20px;padding:25px;margin-top:20px;
+}
+.count{
+ display:flex;justify-content:center;
+ gap:10px;flex-wrap:wrap;margin:20px 0;
+}
+.time{
+ background:white;border-radius:15px;
+ padding:14px;min-width:65px;
+ box-shadow:0 3px 10px #bd8aa944;
+}
+.time strong{display:block;font-size:25px;color:#d94f91}
+@media(max-width:400px){
+ .photo img{height:125px}
+ section{padding:45px 13px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME SCREEN -->
+<div class="hero">
+ <div class="heart">🎀💗🎀</div>
+ <small>A LITTLE SURPRISE FOR SOMEONE SPECIAL</small>
+ <h1>Hey Kripa! 🌷</h1>
+ <h2>Someone has prepared something for you...</h2>
+ <p>Today is all about you! ✨</p>
+ <button onclick="openSurprise()">Open Your Surprise 💌</button>
+ <p style="margin-top:20px;font-size:13px">
+ Made with lots of happiness ❤️
+ </p>
+</div>
+
+<main id="content" class="hidden">
+
+<!-- COUNTDOWN -->
+<section>
+ <h2>🎀 Your Special Day Is Here!</h2>
+ <div class="card">
+  <p>Counting down to your birthday</p>
+  <h2>24 December 🎂</h2>
+  <div class="count">
+   <div class="time"><strong id="days">--</strong>Days</div>
+   <div class="time"><strong id="hours">--</strong>Hours</div>
+   <div class="time"><strong id="mins">--</strong>Minutes</div>
+   <div class="time"><strong id="secs">--</strong>Seconds</div>
+  </div>
+  <p id="countText">A beautiful day is waiting for you! 💗</p>
+ </div>
+</section>
+
+<!-- BIRTHDAY -->
+<section style="background:#ffe1ec">
+ <div style="font-size:45px">🎂🎉</div>
+ <h1 style="font-size:45px">Happy Birthday<br>Kripa Joshi!</h1>
+ <div class="card">
+  <p>
+   Today the world celebrates someone wonderful.
+   I hope your day is as beautiful as your smile.
+   May your life be filled with happiness,
+   laughter, success and countless adventures.
+  </p>
+  <div class="heart">❤️</div>
+  <p>Keep smiling and keep shining, Kripa!</p>
+ </div>
+ <span class="tag">Beautiful Soul 🌸</span>
+ <span class="tag">Smile Queen 👑</span>
+ <span class="tag">Special Friend 💗</span>
+</section>
+
+
+<!-- YOUR LITTLE MEMORIES -->
+<section id="memories">
+  <h2>📸 Your Little Memories ❤️</h2>
+  <p>Some moments deserve a permanent place in our hearts. ❤️</p>
+
+  <div class="photos">
+
+    <div class="photo">
+      <img src="memory1.jpg"
+     alt="Memory 1"
+      <p>sunset</p>
+    </div>
+
+    <div class="photo">
+      <img src="memory2.jpg"
+           alt="Memory 2"
+      <p>Beautiful  💗</p>
+    </div>
+
+    <div class="photo">
+      <img src="memory3.png"
+           alt="Memory 3"
+      <p> endless laughs 🌷</p>
+    </div>
+
+    <div class="photo">
+      <img src="memory4.png"
+           alt="Memory 4"
+      <p>Memories worth keeping ✨</p>
+    </div>
+
+  </div>
+
+  <p style="font-size:13px">
+    Tap any picture to see it closer! 💕
+  </p>
+</section>
+
+<!-- FULL SCREEN PHOTO VIEWER -->
+<div id="photoViewer" class="photo-viewer"
+     onclick="closePhoto()">
+
+  <span class="close-photo"
+        onclick="closePhoto()">×</span>
+
+  <img id="fullPhoto" src="" alt="Full Memory"
+       onclick="event.stopPropagation()">
+
+  <p id="photoCaption"></p>
+</div>
+
+
+<!-- FUNNY MOMENTS -->
+<section style="background:#f8e4f6">
+ <h2>😂 The Funny Side Of Friendship</h2>
+ <div class="card">
+  <h2>Friendship = Unlimited Entertainment!</h2>
+  <p>
+   Random talks, silly jokes, unexpected replies
+   and conversations that make absolutely no sense...
+   but somehow become the best memories!
+  </p>
+  <br>
+  <p>🤣 100% laughter</p>
+  <p>💬 Unlimited conversations</p>
+  <p>🤦 Random nonsense</p>
+  <p>💗 Priceless friendship</p>
+  <br>
+  <h2>Never Stop Bak-Bak! 😂</h2>
+ </div>
+</section>
+
+<!-- TIMELINE -->
+<section>
+ <h2>🌸 Our Friendship Story</h2>
+ <div class="timeline">
+  <div class="event">
+   <h3>🌷 The Beginning</h3>
+   <p>When two people started getting to know each other.</p>
+  </div>
+  <div class="event">
+   <h3>😂 Funny Conversations</h3>
+   <p>When normal conversations became full entertainment!</p>
+  </div>
+  <div class="event">
+   <h3>💗 Special Moments</h3>
+   <p>Little moments that made this friendship memorable.</p>
+  </div>
+  <div class="event">
+   <h3>✨ More Memories Ahead</h3>
+   <p>The story is still going. Many more beautiful moments to come!</p>
+  </div>
+ </div>
+</section>
+
+<!-- WISHES -->
+<section style="background:#ffe1ec">
+ <h2>💝 My Wishes For You</h2>
+ <div class="card">
+  <p>🌸 May you always have a reason to smile.</p>
+  <p>✨ May all your dreams come true.</p>
+  <p>🦋 May you achieve everything you work for.</p>
+  <p>❤️ May you be surrounded by genuine people.</p>
+  <p>🌈 May every new day bring new happiness.</p>
+  <p>👑 Never forget how amazing you are.</p>
+ </div>
+</section>
+
+<!-- LETTER -->
+<section>
+ <h2>💌 A Little Letter For You</h2>
+ <div class="card" style="text-align:left">
+  Dear Kripa,<br><br>
+
+  First of all, a very happy birthday to you! ❤️
+
+  <br><br>
+  I don't know how to put every thought into words,
+  but I genuinely wish that your life is always
+  filled with happiness and beautiful surprises.
+
+  <br><br>
+  Thank you for all those funny conversations,
+  lovely friendship moments and special memories.
+  Sometimes the smallest moments become the
+  biggest reasons to smile.
+
+  <br><br>
+  Always stay the way you are.
+  Never stop dreaming, never stop laughing
+  and never let anything take away your beautiful smile.
+
+  <br><br>
+  May this new chapter bring you success,
+  peace and endless happiness.
+
+  <br><br>
+  Once again, Happy Birthday, Kripa! 🎂
+
+  <br><br>
+  <b>With lots of good wishes,<br>
+  Your Special Friend ❤️</b>
+ </div>
+</section>
+
+<!-- CAKE -->
+<section style="background:#f8e4f6">
+ <h2>🎂 It's Cake Time!</h2>
+ <div class="cake" id="cake">🎂</div>
+ <p>Close your eyes and make a wish!</p>
+ <button onclick="blowCandles()">Blow The Candles 🕯️</button>
+ <h2 id="cakeText"></h2>
+</section>
+
+<!-- PHYSICAL GIFT REVEAL -->
+<section>
+ <h2>🎁 A Special Gift For You</h2>
+ <div class="card">
+  <p>
+   Kripa, I have something special for you.
+   But first, you have to unlock your surprise! 😉
+  </p>
+
+  <div class="giftbox" id="gift" onclick="openGift()">🎁</div>
+
+  <p>Tap the gift box to open it!</p>
+
+  <div id="giftMessage" class="hidden gift-reveal">
+   <div style="font-size:65px">🎀🎁💝</div>
+   <h2>Your Surprise Is Waiting!</h2>
+   <p>
+    This is not just a gift.
+    It's a little way of making your birthday
+    even more memorable.
+   </p>
+   <br>
+   <h2>Something Special From Me! ❤️</h2>
+   <p>
+    I hope this little surprise brings a big smile
+    to your face. You deserve happiness today
+    and every day.
+   </p>
+   <br>
+   <p><b>Your physical surprise is waiting for you! 🎉</b></p>
+  </div>
+ </div>
+</section>
+
+<!-- SECRET MESSAGE -->
+<section style="background:#f5ddf5">
+ <h2>💌 One Last Message</h2>
+ <div class="card">
+  <p>There is something I want you to remember...</p>
+  <button onclick="secret()">Unlock Secret Message 🔐</button>
+  <div id="secretMessage" class="hidden">
+   <h2 style="margin-top:20px">You Are Special! 💗</h2>
+   <p>
+    Not everyone makes a difference in someone's day,
+    but some people do it without even trying.
+    Keep spreading your happiness.
+    The world needs more smiles like yours! 🌸
+   </p>
+   <h2>Stay Happy Always! ❤️</h2>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <h2>Made With Love ❤️</h2>
+ <p>A little digital gift for Kripa Joshi.</p>
+ <p>May your smile never fade! 🌷</p>
+ <p>Happy Birthday Once Again! 🎀</p>
+</footer>
+
+<script>
+
+// OPEN MAIN WEBSITE
+function openSurprise(){
+ document.getElementById("content").classList.remove("hidden");
+ document.getElementById("content").scrollIntoView({behavior:"smooth"});
+ confetti();
+}
+
+// BIRTHDAY COUNTDOWN
+function updateCountdown(){
+ const now=new Date();
+ let year=now.getFullYear();
+
+ // Birthday date: 24 December
+ let birthday=new Date(year,11,24,0,0,0);
+
+ if(now>=birthday){
+  birthday=new Date(year+1,11,24,0,0,0);
+ }
+
+ const diff=birthday-now;
+
+ document.getElementById("days").innerText=Math.floor(diff/86400000);
+ document.getElementById("hours").innerText=Math.floor(diff/3600000)%24;
+ document.getElementById("mins").innerText=Math.floor(diff/60000)%60;
+ document.getElementById("secs").innerText=Math.floor(diff/1000)%60;
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+// CONFETTI
+function confetti(){
+ for(let i=0;i<60;i++){
+  let e=document.createElement("div");
+  e.className="float";
+  e.innerHTML=["💗","🌸","✨","🎉","❤️","🎀"][Math.floor(Math.random()*6)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.fontSize=(18+Math.random()*25)+"px";
+  e.style.animationDuration=(3+Math.random()*4)+"s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),7000);
+ }
+}
+
+// CAKE
+function blowCandles(){
+ document.getElementById("cake").innerHTML="🍰";
+ document.getElementById("cakeText").innerHTML=
+ "🎉 Yayyy! Happy Birthday Kripa! ❤️";
+ confetti();
+}
+
+// GIFT
+let giftOpened=false;
+function openGift(){
+ if(giftOpened)return;
+ giftOpened=true;
+ document.getElementById("gift").innerHTML="🎉💝🎀";
+ document.getElementById("giftMessage").classList.remove("hidden");
+ confetti();
+}
+
+// SECRET
+function secret(){
+ document.getElementById("secretMessage").classList.remove("hidden");
+ confetti();
+}
+
+// FLOATING HEARTS
+setInterval(()=>{
+ let e=document.createElement("div");
+ e.className="float";
+ e.innerHTML=["💗","💕","✨","🌸"][Math.floor(Math.random()*4)];
+ e.style.left=Math.random()*100+"vw";
+ e.style.fontSize="22px";
+ document.body.appendChild(e);
+ setTimeout(()=>e.remove(),5000);
+},1300);
+
+</script>
+  <section class="gift-section">
+    <h2>🎁 A Special Surprise For You!</h2>
+
+    <p>Kripa, I have something special for you ❤️</p>
+
+    <button onclick="revealGift()">
+        Open Your Surprise 💝
+    </button>
+
+    <div id="giftBox" style="display:none;">
+        <h2>💝 A Little Surprise For You!</h2>
+
+        <h3>Kripa ❤️</h3>
+
+        <p style="font-size:24px;">
+            When we meet tomorrow...
+        </p>
+
+        <h2>
+            Then you get your surprise gift ❤️❤️ 🎁
+        </h2>
+
+        <p>Until then, keep smiling! ✨</p>
+    </div>
+</section>
+
+<script>
+function revealGift() {
+    document.getElementById("giftBox").style.display = "block";
+}
+</script>
+
+</body>
+</html>
+
+</section>
+
+
+<script>
+function revealGift() {
+    document.getElementById("giftBox").style.display = "block";
+}
+</script>
+<!-- FULL SCREEN PHOTO VIEWER -->
+< id="photoViewer" class="photo-viewer"
+     onclick="closePhoto(event)">
+
+    <span class="close-photo"
+          onclick="closePhoto(event)">×</span>
+
+    <img id="fullPhoto" src="" alt="Memory Photo">
+
+    <p>Beautiful Memories ❤️</p>
+</div>
+
+<script src="script.js"></script>
+
+<!-- Birthday Music -->
+<audio id="birthdaySong" preload="auto">
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("load", function () {
+    const song = document.getElementById("birthdaySong");
+
+    song.currentTime = 0;
+
+    song.play().catch(() => {
+        console.log("Tap the page to start birthday music.");
+    });
+
+    setTimeout(function () {
+        song.pause();
+        song.currentTime = 0;
+    }, 20000);
+});
+</script>
+<audio id="birthdayMusic" loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="document.getElementById('birthdayMusic').play()">
+    🎵 Play Birthday Music
+</button>
+
+</body>
+</html>
